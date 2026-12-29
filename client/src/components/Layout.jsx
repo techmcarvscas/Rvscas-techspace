@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useFetch, fmtDate } from '../api';
 import { COLLEGE, DEPT, LOCATION } from './Common';
 import { Icons, LogoMark } from './Icons';
@@ -339,20 +339,47 @@ function BackToTop() {
 
 export function PublicLayout({ theme, toggleTheme }) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const isAdmin = pathname.startsWith('/admin');
   const events = useFetch('/events', false, { skip: isAdmin });
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
+    const isEditable = (target) => {
+      if (!(target instanceof HTMLElement)) return false;
+      const tag = target.tagName;
+      return (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target.isContentEditable ||
+        Boolean(target.closest('[contenteditable="true"]'))
+      );
+    };
+
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((v) => !v);
+        return;
+      }
+
+      if (
+        !e.repeat &&
+        !e.altKey &&
+        e.shiftKey &&
+        e.key.toLowerCase() === 'm' &&
+        !isEditable(e.target) &&
+        !pathname.startsWith('/admin')
+      ) {
+        e.preventDefault();
+        setPaletteOpen(false);
+        navigate('/admin');
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [navigate, pathname]);
 
   return (
     <>
