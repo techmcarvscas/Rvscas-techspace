@@ -337,6 +337,35 @@ function BackToTop() {
   );
 }
 
+function ScrollProgress() {
+  const barRef = useRef(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = barRef.current;
+      if (!el) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      el.style.transform = `scaleX(${ratio})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  return <div ref={barRef} className="scroll-progress" aria-hidden="true" />;
+}
+
 export function PublicLayout({ theme, toggleTheme }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -383,6 +412,7 @@ export function PublicLayout({ theme, toggleTheme }) {
 
   return (
     <>
+      <ScrollProgress />
       <a className="skip-link" href="#main">Skip to main content</a>
       {!isAdmin && <Announcement data={events.data} />}
       <Header theme={theme} toggleTheme={toggleTheme} onOpenSearch={() => setPaletteOpen(true)} />

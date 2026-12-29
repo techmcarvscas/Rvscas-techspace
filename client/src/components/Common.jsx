@@ -249,6 +249,17 @@ export function Reveal({ children, className = '', direction = 'up' }) {
       setShown(true);
       return undefined;
     }
+
+    const revealIfInView = () => {
+      const rect = el.getBoundingClientRect();
+      return rect.top <= window.innerHeight * 0.96;
+    };
+
+    if (revealIfInView()) {
+      const raf = window.requestAnimationFrame(() => setShown(true));
+      return () => window.cancelAnimationFrame(raf);
+    }
+
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -256,12 +267,11 @@ export function Reveal({ children, className = '', direction = 'up' }) {
           obs.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: '100px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px -24px 0px' }
     );
     obs.observe(el);
-    const fallback = setTimeout(() => setShown(true), 650);
+
     return () => {
-      clearTimeout(fallback);
       obs.disconnect();
     };
   }, []);
