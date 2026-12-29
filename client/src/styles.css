@@ -3,17 +3,17 @@
   --maroon: #7c0201;
   --maroon-2: #a01413;
   --maroon-deep: #4d0100;
-  --charcoal: #262626;
-  --amber: #ffc107;
-  --amber-ink: #241700;
+  --charcoal: #1b242f;
+  --amber: #faae53;
+  --amber-ink: #1b242f;
 
-  --bg: #faf7f5;
+  --bg: #ede9da;
   --surface: #ffffff;
-  --surface-2: #f3ece8;
-  --surface-3: #eae0da;
-  --text: #1c1717;
-  --muted: #594f4f;
-  --border: #dfd3cc;
+  --surface-2: #f7f5ee;
+  --surface-3: #e3decb;
+  --text: #1b242f;
+  --muted: #52525b;
+  --border: rgba(27, 36, 47, 0.15);
 
   --primary: #7c0201;
   --primary-hover: #5e0101;
@@ -127,13 +127,26 @@ body {
   min-height: 100dvh;
   overflow-x: clip;
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+:root:not([data-theme='dark']) body {
+  background-color: #ede9da;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(255, 255, 255, 0.55), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 90%, rgba(250, 174, 83, 0.14), transparent 65%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(27, 36, 47, 0.018) 0px,
+      rgba(27, 36, 47, 0.018) 1px,
+      transparent 1px,
+      transparent 22px
+    );
 }
 .page-enter {
   animation: pageFadeIn 420ms var(--ease) both;
@@ -492,23 +505,23 @@ main#main:focus:not(:focus-visible) {
   gap: var(--space-2);
 }
 
-/* Hero & PageHero */
+/* Hero & PageHero (matching beta #1b242f contour backdrop & #faae53 gold accent) */
 .hero {
-  background:
-    radial-gradient(760px 420px at 86% 12%, rgba(255, 193, 7, 0.18), transparent 64%),
-    radial-gradient(540px 360px at 8% 100%, rgba(160, 20, 19, 0.28), transparent 65%),
-    linear-gradient(135deg, #430100 0%, var(--maroon) 54%, #201c1c 100%);
+  background-color: #1b242f;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 88% 14%, rgba(124, 2, 1, 0.34), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 12% 88%, rgba(250, 174, 83, 0.11), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600' fill='none'%3E%3Cpath d='M-60 480 C 180 340, 380 560, 620 390 C 780 280, 860 120, 980 80' stroke='rgba(250,174,83,0.10)' stroke-width='1.2'/%3E%3Cpath d='M-60 530 C 200 390, 410 600, 660 430 C 810 320, 880 170, 980 130' stroke='rgba(255,255,255,0.05)' stroke-width='1'/%3E%3Cpath d='M-40 120 C 160 220, 340 40, 560 160 C 740 260, 820 420, 960 460' stroke='rgba(255,255,255,0.045)' stroke-width='1'/%3E%3Ccircle cx='740' cy='160' r='220' stroke='rgba(250,174,83,0.06)' stroke-width='1' stroke-dasharray='6 8'/%3E%3C/svg%3E");
+  background-size: cover, cover, cover;
+  background-position: center;
+  border-bottom: 4px solid #faae53;
   color: #ffffff;
   padding: clamp(28px, 5vw, 76px) 0 clamp(32px, 5.5vw, 76px);
   position: relative;
   overflow: hidden;
 }
 .hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(circle at 78% 28%, #000, transparent 70%);
+  display: none;
   pointer-events: none;
 }
 .hero-inner {
@@ -523,8 +536,8 @@ main#main:focus:not(:focus-visible) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid rgba(255, 193, 7, 0.6);
-  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(250, 174, 83, 0.55);
+  background: rgba(250, 174, 83, 0.11);
   color: var(--amber);
   border-radius: var(--radius-pill);
   padding: 5px 12px;
@@ -538,7 +551,7 @@ main#main:focus:not(:focus-visible) {
 .hero h1 em { font-style: normal; color: var(--amber); }
 .hero-lead {
   max-width: 56ch;
-  color: #f3e4e4;
+  color: #e4e4e7;
   font-size: clamp(0.95rem, 1.7vw, 1.12rem);
   margin: var(--space-3) 0 var(--space-4);
 }
@@ -559,7 +572,7 @@ main#main:focus:not(:focus-visible) {
   gap: 8px 12px;
   margin: var(--space-4) 0 0;
   font-size: var(--text-sm);
-  color: #f4e3e3;
+  color: #d4d4d8;
   letter-spacing: 0.01em;
 }
 .hero-highlight {
@@ -572,7 +585,7 @@ main#main:focus:not(:focus-visible) {
   color: var(--amber-ink);
   font-weight: 800;
   font-size: 0.84rem;
-  box-shadow: 0 3px 14px rgba(255, 193, 7, 0.34);
+  box-shadow: 0 3px 14px rgba(250, 174, 83, 0.34);
 }
 
 /* Rotating headline (zero CLS via CSS grid stacking) */
@@ -648,10 +661,16 @@ main#main:focus:not(:focus-visible) {
 }
 
 .page-hero {
-  background: linear-gradient(135deg, var(--maroon-deep), var(--maroon) 60%, var(--charcoal));
+  background-color: #1b242f;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 88% 14%, rgba(124, 2, 1, 0.34), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 12% 88%, rgba(250, 174, 83, 0.11), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600' fill='none'%3E%3Cpath d='M-60 480 C 180 340, 380 560, 620 390 C 780 280, 860 120, 980 80' stroke='rgba(250,174,83,0.10)' stroke-width='1.2'/%3E%3Cpath d='M-60 530 C 200 390, 410 600, 660 430 C 810 320, 880 170, 980 130' stroke='rgba(255,255,255,0.05)' stroke-width='1'/%3E%3Cpath d='M-40 120 C 160 220, 340 40, 560 160 C 740 260, 820 420, 960 460' stroke='rgba(255,255,255,0.045)' stroke-width='1'/%3E%3Ccircle cx='740' cy='160' r='220' stroke='rgba(250,174,83,0.06)' stroke-width='1' stroke-dasharray='6 8'/%3E%3C/svg%3E");
+  background-size: cover, cover, cover;
+  background-position: center;
   color: #ffffff;
   padding: clamp(24px, 4vw, 44px) 0;
-  border-bottom: 3px solid rgba(255, 193, 7, 0.35);
+  border-bottom: 4px solid #faae53;
 }
 .page-hero .container > * {
   animation: heroRise var(--dur-slow) var(--ease) both;
@@ -659,7 +678,7 @@ main#main:focus:not(:focus-visible) {
 .page-hero .container > *:nth-child(2) { animation-delay: 60ms; }
 .page-hero .container > *:nth-child(3) { animation-delay: 120ms; }
 .page-hero h1 { font-size: var(--text-2xl); margin: 0; color: #ffffff; }
-.page-hero p { margin: 6px 0 0; color: #f2e0e0; max-width: 65ch; }
+.page-hero p { margin: 6px 0 0; color: #e4e4e7; max-width: 65ch; }
 
 /* Breadcrumbs */
 .breadcrumbs {
@@ -2478,8 +2497,8 @@ tr:last-child td { border-bottom: 0; }
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.98) 0%,
-    rgba(250, 242, 238, 0.96) 58%,
-    rgba(255, 248, 225, 0.65) 100%
+    rgba(247, 245, 238, 0.96) 58%,
+    rgba(250, 174, 83, 0.14) 100%
   );
   box-shadow:
     0 12px 32px rgba(45, 8, 8, 0.08),
