@@ -7,6 +7,12 @@
       ]
     },
     {
+      "source": "/beta/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
       "source": "/(.*\\.(?:webp|png|svg|ico|woff2))",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
@@ -17,11 +23,35 @@
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
+    },
+    {
+      "source": "/beta/index\\.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/beta/data/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|\\.well-known/|llms\\.txt|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|sw\\.js|offline\\.html).*)",
+      "source": "/beta",
+      "destination": "/beta/index.html"
+    },
+    {
+      "source": "/beta/",
+      "destination": "/beta/index.html"
+    },
+    {
+      "source": "/beta/((?!assets/|data/|apps/|rvs-logo\\.png).*)",
+      "destination": "/beta/index.html"
+    },
+    {
+      "source": "/((?!beta/|assets/|\\.well-known/|llms\\.txt|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|sw\\.js|offline\\.html).*)",
       "destination": "/index.html"
     }
   ]
