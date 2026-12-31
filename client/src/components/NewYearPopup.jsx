@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icons } from './Icons';
+import newYearBanner from '../assets/newyear-2027-banner.jpg';
 
 const STORAGE_KEY = 'rvscas_techspace_newyear_2027_dismissed';
 
@@ -59,7 +60,7 @@ export function NewYearPopup({ disabled = false }) {
       }}
     >
       <div className="ny-modal">
-        {/* Top Branded Header Strip (matching reference popup design) */}
+        {/* Top Branded Header Strip */}
         <div className="ny-head">
           <div className="ny-head-brand">
             <div className="ny-logo-box">
@@ -67,7 +68,7 @@ export function NewYearPopup({ disabled = false }) {
             </div>
             <div className="ny-divider" aria-hidden="true" />
             <div className="ny-head-copy">
-              <span className="ny-overline">New Year 2027 Celebration</span>
+              <span className="ny-overline">New Year 2027 Edition</span>
               <h2 id="ny2027-main-title">Welcome to RVSCAS Tech Space</h2>
             </div>
           </div>
@@ -82,13 +83,14 @@ export function NewYearPopup({ disabled = false }) {
           </button>
         </div>
 
-        {/* Center Greeting Body & Dual CTA Buttons */}
+        {/* Editorial Body + Action Buttons + Rich Artwork Banner */}
         <div className="ny-body">
           <div className="ny-copy">
-            <h3>Wishing You a Happy New Year 2027!</h3>
+            <span className="ny-season-pill">Season&apos;s Greetings · 2027</span>
+            <h3>New Year. New Code. New Horizons.</h3>
             <p>
-              Warm New Year wishes from the <strong>Department of MCA</strong>, RVS College of Arts
-              and Science. May 2027 spark bold ideas, collaborative engineering, and impactful
+              Warm wishes from the <strong>Department of MCA</strong>, RVS College of Arts and
+              Science. May 2027 spark fearless ideas, collaborative engineering, and impactful
               software projects.
             </p>
           </div>
@@ -103,29 +105,13 @@ export function NewYearPopup({ disabled = false }) {
             </button>
           </div>
 
-          {/* Festive Celebration Poster Banner */}
-          <div className="ny-poster">
-            <div className="ny-poster-wing ny-poster-left" aria-hidden="true">
-              <span className="ny-wing-tag">RVS CAS</span>
-              <span className="ny-wing-sub">School of Computer Studies</span>
-            </div>
-
-            <div className="ny-poster-center">
-              <svg viewBox="0 0 220 150" className="ny-poster-svg" aria-hidden="true">
-                <path d="M25 32 L28 40 L36 43 L28 46 L25 54 L22 46 L14 43 L22 40 Z" fill="#7C0201" />
-                <path d="M190 24 L192 30 L198 32 L192 34 L190 40 L188 34 L182 32 L188 30 Z" fill="#7C0201" />
-                <circle cx="110" cy="75" r="58" stroke="#7C0201" strokeWidth="1" strokeDasharray="4 6" fill="none" />
-              </svg>
-              <span className="ny-poster-pill">Happy New Year</span>
-              <div className="ny-poster-year">2027</div>
-              <p className="ny-poster-motto">Think · Engineer · Ship</p>
-              <p className="ny-poster-note">New Ideas · Student Innovation · Live Impact</p>
-            </div>
-
-            <div className="ny-poster-wing ny-poster-right" aria-hidden="true">
-              <span className="ny-wing-tag">MCA Tech Space</span>
-              <span className="ny-wing-sub">Sulur, Coimbatore</span>
-            </div>
+          {/* Rich Custom Celebration Artwork Banner */}
+          <div className="ny-banner-frame">
+            <img
+              src={newYearBanner}
+              alt="Happy New Year 2027 — MCA Tech Space Innovate and Build celebration banner"
+              className="ny-banner-img"
+            />
           </div>
         </div>
       </div>
