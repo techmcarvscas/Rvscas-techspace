@@ -86,12 +86,14 @@ export function NewYearPopup({ disabled = false }) {
         {/* Editorial Body + Action Buttons + Rich Artwork Banner */}
         <div className="ny-body">
           <div className="ny-copy">
-            <span className="ny-season-pill">Season&apos;s Greetings · 2027</span>
             <h3>New Year. New Code. New Horizons.</h3>
-            <p>
+            <p className="ny-copy-lead">
               Warm wishes from the <strong>Department of MCA</strong>, RVS College of Arts and
-              Science. May 2027 spark fearless ideas, collaborative engineering, and impactful
-              software projects.
+              Science.
+            </p>
+            <p className="ny-copy-sub">
+              May 2027 spark fearless ideas, collaborative engineering, and impactful software
+              projects.
             </p>
           </div>
 

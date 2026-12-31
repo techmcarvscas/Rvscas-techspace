@@ -111,28 +111,29 @@ export const NewYearPopup: React.FC<NewYearPopupProps> = ({
             </div>
 
             {/* Warm Editorial Body + Action Buttons + Rich Custom Artwork Banner */}
-            <div className="relative p-4 sm:p-6 bg-gradient-to-b from-white via-rvscream-soft to-rvscream space-y-4 sm:space-y-5 text-center">
-              <div className="space-y-2 px-1">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-rvsmaroon/20 bg-rvsmaroon/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-rvsmaroon">
-                  Season&apos;s Greetings · 2027
-                </span>
-                <h3 className="font-display text-xl sm:text-[1.55rem] font-extrabold text-rvsslate tracking-tight leading-snug">
+            <div className="relative p-5 sm:p-6 bg-gradient-to-b from-white via-rvscream-soft to-rvscream space-y-5 text-center">
+              <div className="space-y-2.5 max-w-[400px] mx-auto">
+                <h3 className="font-display text-xl sm:text-[1.5rem] font-extrabold text-rvsslate tracking-tight leading-snug [text-wrap:balance]">
                   New Year. New Code. New Horizons.
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed max-w-md mx-auto">
-                  Warm wishes from the{' '}
-                  <span className="font-semibold text-rvsmaroon">Department of MCA</span>, RVS
-                  College of Arts and Science. May 2027 spark fearless ideas, collaborative
-                  engineering, and impactful Android launches.
-                </p>
+                <div className="space-y-1 text-xs sm:text-sm leading-relaxed [text-wrap:balance]">
+                  <p className="font-semibold text-rvsslate">
+                    Warm wishes from the <span className="text-rvsmaroon">Department of MCA</span>,
+                    RVS College of Arts and Science.
+                  </p>
+                  <p className="text-zinc-600">
+                    May 2027 spark fearless ideas, collaborative engineering, and impactful
+                    Android launches.
+                  </p>
+                </div>
               </div>
 
               {/* Dual Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={handleExplore}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-rvsmaroon px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-rvsmaroon-dark transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsmaroon"
+                  className="inline-flex min-w-[152px] items-center justify-center gap-1.5 rounded-xl bg-rvsmaroon px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-rvsmaroon-dark transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsmaroon"
                 >
                   <span>Explore Apps</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -140,7 +141,7 @@ export const NewYearPopup: React.FC<NewYearPopupProps> = ({
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#FBE28B] via-rvsgold to-[#E89B3C] px-5 py-2.5 text-xs sm:text-sm font-bold text-rvsslate shadow-md hover:brightness-95 transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsslate"
+                  className="inline-flex min-w-[152px] items-center justify-center rounded-xl bg-gradient-to-r from-[#FBE28B] via-rvsgold to-[#E89B3C] px-5 py-2.5 text-xs sm:text-sm font-bold text-rvsslate shadow-md hover:brightness-95 transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsslate"
                 >
                   Continue to Site
                 </button>
