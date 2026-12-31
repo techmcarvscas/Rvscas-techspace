@@ -3031,20 +3031,21 @@ tr:last-child td { border-bottom: 0; }
 
 .ny-copy {
   width: 100%;
-  max-width: 390px;
   margin: 0 auto;
 }
 
 .ny-copy h3 {
   margin: 0 0 8px;
-  font-size: clamp(1.2rem, 3vw, 1.45rem);
+  font-size: clamp(0.92rem, 4.1vw, 1.3rem);
   font-weight: 800;
   color: #1b242f;
   letter-spacing: -0.02em;
   line-height: 1.25;
+  white-space: nowrap;
 }
 
 .ny-copy-lead {
+  max-width: 390px;
   margin: 0 auto;
   font-size: clamp(0.82rem, 2.2vw, 0.9rem);
   font-weight: 500;

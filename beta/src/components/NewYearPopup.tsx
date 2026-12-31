@@ -109,11 +109,11 @@ export const NewYearPopup: React.FC<NewYearPopupProps> = ({
 
             {/* Warm Editorial Body + Action Buttons + Rich Custom Artwork Banner */}
             <div className="relative p-5 sm:p-6 bg-gradient-to-b from-white via-rvscream-soft to-rvscream flex flex-col items-center text-center gap-4 sm:gap-5">
-              <div className="w-full max-w-[390px] mx-auto space-y-2">
-                <h3 className="font-display text-xl sm:text-[1.45rem] font-extrabold text-rvsslate tracking-tight leading-snug">
+              <div className="w-full space-y-2">
+                <h3 className="font-display text-[15px] sm:text-[21px] font-extrabold text-rvsslate tracking-tight leading-snug whitespace-nowrap">
                   New Year. New Code. New Horizons.
                 </h3>
-                <p className="text-xs sm:text-sm font-medium text-zinc-700 leading-relaxed [text-wrap:balance]">
+                <p className="max-w-[390px] mx-auto text-xs sm:text-sm font-medium text-zinc-700 leading-relaxed [text-wrap:balance]">
                   Warm wishes from the <span className="font-bold text-rvsmaroon">Department of MCA</span>,
                   RVS College of Arts and Science. May 2027 spark fearless ideas and impactful apps.
                 </p>
