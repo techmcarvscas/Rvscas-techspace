@@ -88,9 +88,6 @@ export const NewYearPopup: React.FC<NewYearPopupProps> = ({
                 </div>
                 <div className="h-9 w-px bg-white/25 shrink-0" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-rvsgold truncate">
-                    New Year 2027 Edition
-                  </p>
                   <h2
                     id="ny2027-beta-title"
                     className="font-display text-base sm:text-lg font-bold text-white leading-tight truncate"

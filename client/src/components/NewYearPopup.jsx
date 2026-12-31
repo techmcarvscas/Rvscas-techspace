@@ -68,7 +68,6 @@ export function NewYearPopup({ disabled = false }) {
             </div>
             <div className="ny-divider" aria-hidden="true" />
             <div className="ny-head-copy">
-              <span className="ny-overline">New Year 2027 Edition</span>
               <h2 id="ny2027-main-title">Welcome to RVSCAS Tech Space</h2>
             </div>
           </div>

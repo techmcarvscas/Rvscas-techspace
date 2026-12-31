@@ -2991,17 +2991,8 @@ tr:last-child td { border-bottom: 0; }
   min-width: 0;
 }
 
-.ny-overline {
-  display: block;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #faae53;
-}
-
 .ny-head-copy h2 {
-  margin: 2px 0 0;
+  margin: 0;
   font-size: clamp(0.98rem, 2.6vw, 1.15rem);
   font-weight: 700;
   color: #ffffff;
