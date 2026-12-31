@@ -5,6 +5,7 @@ import { COLLEGE, DEPT, LOCATION } from './Common';
 import { Icons, LogoMark } from './Icons';
 import { CommandPalette } from './CommandPalette';
 import { BetaNavButton } from './BetaAnnouncement';
+import { NewYearPopup } from './NewYearPopup';
 
 import { start, finish } from '../schedule';
 
@@ -424,6 +425,7 @@ export function PublicLayout({ theme, toggleTheme }) {
       {!isAdmin && <Footer />}
       <BackToTop />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <NewYearPopup disabled={isAdmin} />
     </>
   );
 }

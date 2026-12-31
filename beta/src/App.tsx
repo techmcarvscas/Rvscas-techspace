@@ -22,6 +22,7 @@ import { ReleasesSection } from './sections/ReleasesSection';
 import { FinalCtaSection } from './sections/FinalCtaSection';
 import { Footer } from './components/Footer';
 import { LegalDocType, LegalModal } from './components/LegalModal';
+import { NewYearPopup } from './components/NewYearPopup';
 import { AppDetailPage } from './components/AppDetailPage';
 import { FacultyPage } from './pages/FacultyPage';
 import { ErrorBoundaryState } from './components/ErrorBoundaryState';
@@ -281,6 +282,11 @@ return (
         doc={legalDoc}
         config={activeConfig}
         onClose={() => setLegalDoc(null)}
+      />
+
+      <NewYearPopup
+        blocked={cmsOpen || loginOpen || Boolean(legalDoc)}
+        onExploreApps={() => navigateHomeSection('#apps')}
       />
 
       <SecretLoginModal
