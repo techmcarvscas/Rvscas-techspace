@@ -88,21 +88,17 @@ export function NewYearPopup({ disabled = false }) {
             <h3>New Year. New Code. New Horizons.</h3>
             <p className="ny-copy-lead">
               Warm wishes from the <strong>Department of MCA</strong>, RVS College of Arts and
-              Science.
-            </p>
-            <p className="ny-copy-sub">
-              May 2027 spark fearless ideas, collaborative engineering, and impactful software
-              projects.
+              Science. May 2027 spark fearless ideas and impactful projects.
             </p>
           </div>
 
           <div className="ny-actions">
             <button type="button" className="btn ny-btn-primary" onClick={handleExploreProjects}>
               <span>Explore Projects</span>
-              <Icons.ArrowUpRight size={16} />
+              <Icons.ArrowUpRight size={15} />
             </button>
             <button type="button" className="btn ny-btn-gold" onClick={dismiss}>
-              Continue to Website
+              Continue to Site
             </button>
           </div>
 

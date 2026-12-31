@@ -108,44 +108,38 @@ export const NewYearPopup: React.FC<NewYearPopupProps> = ({
             </div>
 
             {/* Warm Editorial Body + Action Buttons + Rich Custom Artwork Banner */}
-            <div className="relative p-5 sm:p-6 bg-gradient-to-b from-white via-rvscream-soft to-rvscream space-y-5 text-center">
-              <div className="space-y-2.5 max-w-[400px] mx-auto">
-                <h3 className="font-display text-xl sm:text-[1.5rem] font-extrabold text-rvsslate tracking-tight leading-snug [text-wrap:balance]">
+            <div className="relative p-5 sm:p-6 bg-gradient-to-b from-white via-rvscream-soft to-rvscream flex flex-col items-center text-center gap-4 sm:gap-5">
+              <div className="w-full max-w-[390px] mx-auto space-y-2">
+                <h3 className="font-display text-xl sm:text-[1.45rem] font-extrabold text-rvsslate tracking-tight leading-snug">
                   New Year. New Code. New Horizons.
                 </h3>
-                <div className="space-y-1 text-xs sm:text-sm leading-relaxed [text-wrap:balance]">
-                  <p className="font-semibold text-rvsslate">
-                    Warm wishes from the <span className="text-rvsmaroon">Department of MCA</span>,
-                    RVS College of Arts and Science.
-                  </p>
-                  <p className="text-zinc-600">
-                    May 2027 spark fearless ideas, collaborative engineering, and impactful
-                    Android launches.
-                  </p>
-                </div>
+                <p className="text-xs sm:text-sm font-medium text-zinc-700 leading-relaxed [text-wrap:balance]">
+                  Warm wishes from the <span className="font-bold text-rvsmaroon">Department of MCA</span>,
+                  RVS College of Arts and Science. May 2027 spark fearless ideas and impactful apps.
+                </p>
               </div>
 
               {/* Dual Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full max-w-[348px] mx-auto">
                 <button
                   type="button"
                   onClick={handleExplore}
-                  className="inline-flex min-w-[152px] items-center justify-center gap-1.5 rounded-xl bg-rvsmaroon px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-rvsmaroon-dark transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsmaroon"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-rvsmaroon px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-rvsmaroon-dark transition-all hover:-translate-y-0.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsmaroon"
                 >
                   <span>Explore Apps</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="inline-flex min-w-[152px] items-center justify-center rounded-xl bg-gradient-to-r from-[#FBE28B] via-rvsgold to-[#E89B3C] px-5 py-2.5 text-xs sm:text-sm font-bold text-rvsslate shadow-md hover:brightness-95 transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsslate"
+                  className="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#FBE28B] via-rvsgold to-[#E89B3C] px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-rvsslate shadow-md hover:brightness-95 transition-all hover:-translate-y-0.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsslate"
                 >
                   Continue to Site
                 </button>
               </div>
 
               {/* Rich Illustrated Celebration Banner Artwork */}
-              <div className="group relative rounded-xl overflow-hidden border border-rvsslate/20 ring-1 ring-rvsgold/45 shadow-lg bg-rvsslate">
+              <div className="group relative w-full rounded-xl overflow-hidden border border-rvsslate/20 ring-1 ring-rvsgold/45 shadow-lg bg-rvsslate">
                 <img
                   src={newYearBanner}
                   alt="Happy New Year 2027 — MCA Tech Space Innovate and Build celebration banner"
